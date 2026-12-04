@@ -14,7 +14,7 @@ npm start
 cd frontend
 npm run dev
 ```
-✅ Ouvre http://localhost:5173
+✅ Ouvre http://localhost:5174
 
 ---
 
@@ -36,11 +36,11 @@ npm run dev
 
 | Page | URL | Rôle |
 |------|-----|------|
-| **Login** | http://localhost:5173/auth/login | Tous |
-| **Demande** | http://localhost:5173/ride-request | CLIENT |
-| **Suivi** | http://localhost:5173/ride-tracking/:id | CLIENT |
-| **Dashboard** | http://localhost:5173/driver-dashboard | CONDUCTEUR |
-| **Historique** | http://localhost:5173/ride-history | CLIENT |
+| **Login** | http://localhost:5174/auth/login | Tous |
+| **Demande** | http://localhost:5174/ride-request | CLIENT |
+| **Suivi** | http://localhost:5174/ride-tracking/:id | CLIENT |
+| **Dashboard** | http://localhost:5174/driver-dashboard | CONDUCTEUR |
+| **Historique** | http://localhost:5174/ride-history | CLIENT |
 
 ---
 
@@ -49,13 +49,13 @@ npm run dev
 ### Scénario: Une course complète
 
 **Étape 1: Connectez-vous CLIENT**
-1. Aller sur http://localhost:5173/auth/login
+1. Aller sur http://localhost:5174/auth/login
 2. Email: `client1@motoride.fr`
 3. Pass: `password123`
 4. Cliquer "Connexion"
 
 **Étape 2: Demander une course**
-1. Aller sur http://localhost:5173/ride-request
+1. Aller sur http://localhost:5174/ride-request
 2. Départ: `10 Rue de la Paix, Paris`
 3. Destination: `Gare du Nord, Paris`
 4. Vérifier: ✅ Distance affichée
@@ -69,13 +69,13 @@ npm run dev
 3. Attendre (ne pas fermer la page)
 
 **Étape 4: Connectez-vous CONDUCTEUR (Nouveau tab)**
-1. Ouvrir http://localhost:5173/auth/login (nouveau tab)
+1. Ouvrir http://localhost:5174/auth/login (nouveau tab)
 2. Email: `driver1@motoride.fr`
 3. Pass: `password123`
 4. Cliquer "Connexion"
 
 **Étape 5: Dashboard Conducteur**
-1. Aller sur http://localhost:5173/driver-dashboard
+1. Aller sur http://localhost:5174/driver-dashboard
 2. Voir: 📍 Section "Courses Disponibles"
 3. Voir: 📍 Votre course s'affiche!
 4. Bouton: ✅ "ACCEPTER LA COURSE"
@@ -124,7 +124,7 @@ npm run dev
 ## ✅ Checklist Quick
 
 - [ ] Backend démarré port 3000
-- [ ] Frontend démarré port 5173
+- [ ] Frontend démarré port 5174
 - [ ] Login CLIENT fonctionne
 - [ ] Demande course affiche distance/durée/tarif
 - [ ] Dashboard conducteur affiche courses disponibles

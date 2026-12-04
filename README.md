@@ -54,7 +54,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Le frontend est disponible sur `http://localhost:5173` et utilise par défaut `http://127.0.0.1:3000/api`.
+Le frontend est disponible sur `http://localhost:5174` et utilise par défaut `http://127.0.0.1:3000/api`.
 
 ## Vérifications
 

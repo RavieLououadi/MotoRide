@@ -11,7 +11,7 @@ console.log("🧪 TEST DE DIAGNOSTIC FRONTEND\n");
 
 // 1. Vérifier que Vite est accessible
 console.log("1️⃣  Vérification du serveur Vite...");
-const vitaRequest = http.get("http://localhost:5173", (res) => {
+const vitaRequest = http.get("http://localhost:5174", (res) => {
   if (res.statusCode === 200) {
     console.log(`   ✅ Vite répond (status ${res.statusCode})\n`);
   } else {
@@ -36,7 +36,7 @@ const backendRequest = http.get("http://localhost:3000/api/health", (res) => {
 // 3. Détails du diagnostic
 setTimeout(() => {
   console.log("📋 INSTRUCTIONS POUR DÉBOGUER:");
-  console.log("   1. Ouvrez http://localhost:5173 dans votre navigateur");
+  console.log("   1. Ouvrez http://localhost:5174 dans votre navigateur");
   console.log("   2. Ouvrez la console (F12)");
   console.log("   3. Allez à l'onglet 'Console'");
   console.log("   4. Cherchez les erreurs en rouge");

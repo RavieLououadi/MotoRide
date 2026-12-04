@@ -367,7 +367,7 @@ QA: Tests complets ................... 1 heure
 ### ✅ Avant de Tester
 ```
 ☐ Backend démarré (port 3000)
-☐ Frontend démarré (port 5173)
+☐ Frontend démarré (port 5174)
 ☐ Page login accessible
 ☐ Comptes test connus
 ☐ Documentation à portée

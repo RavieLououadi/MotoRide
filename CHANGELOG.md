@@ -314,7 +314,7 @@ npm start
 cd frontend
 npm run dev
 
-# Ouvrir browser: http://localhost:5173
+# Ouvrir browser: http://localhost:5174
 # Login avec: client1@motoride.fr / password123
 ```
 

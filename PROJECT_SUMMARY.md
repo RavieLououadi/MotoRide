@@ -405,7 +405,7 @@ npm start
 cd frontend
 npm install
 npm run dev
-# Accès sur http://localhost:5173
+# Accès sur http://localhost:5174
 ```
 
 ### Comptes Test

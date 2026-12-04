@@ -19,7 +19,7 @@ npm start
 # node src/server.js
 ```
 
-### 2. Frontend (Port 5173)
+### 2. Frontend (Port 5174)
 ```bash
 cd frontend
 npm run dev
@@ -29,7 +29,7 @@ Vous devriez voir:
 ```
 VITE v4.x.x  ready in xxx ms
 
-➜  Local:   http://localhost:5173/
+➜  Local:   http://localhost:5174/
 ➜  press h to show help
 ```
 
@@ -53,14 +53,14 @@ VITE v4.x.x  ready in xxx ms
 
 ### Phase 1: Authentification (2 min)
 
-1. Ouvrir http://localhost:5173
+1. Ouvrir http://localhost:5174
 2. Cliquer sur "Se connecter" 
 3. Entrer les identifiants du CLIENT
 4. Vérifier: Dashboard client s'affiche
 
 ### Phase 2: Demande de Course (Client) (3 min)
 
-**URL**: http://localhost:5173/ride-request
+**URL**: http://localhost:5174/ride-request
 
 **À faire:**
 1. Remplir "Point de départ" (ex: "10 Rue de la Paix, Paris")
@@ -92,7 +92,7 @@ Affichage prévu:
 
 ### Phase 3: Suivi de la Course (Client) (5 min)
 
-**URL**: http://localhost:5173/ride-tracking/:id
+**URL**: http://localhost:5174/ride-tracking/:id
 
 **À vérifier:**
 ```
@@ -128,7 +128,7 @@ Affichage prévu:
 **Étapes:**
 1. Se déconnecter (Client)
 2. Se reconnecter avec CONDUCTEUR (driver1@motoride.fr)
-3. Accéder à: http://localhost:5173/driver-dashboard
+3. Accéder à: http://localhost:5174/driver-dashboard
 
 **À vérifier dans DriverDashboard:**
 
@@ -220,7 +220,7 @@ MES COURSES ACTIVES
 
 **En parallèle avec le conducteur:**
 1. Se reconnecter en CLIENT
-2. Aller sur http://localhost:5173/ride-tracking/:id
+2. Aller sur http://localhost:5174/ride-tracking/:id
 3. Vérifier: Le statut passe de "DEMANDÉE" à "ACCEPTÉE" à "EN_COURS"
 4. Vérifier: Les informations du conducteur s'affichent (quand ACCEPTÉE)
    - Nom, Prénom
@@ -231,7 +231,7 @@ MES COURSES ACTIVES
 ### Phase 8: Évaluation (Client) (2 min)
 
 **Après que le conducteur termine la course:**
-1. Aller sur http://localhost:5173/ride-tracking/:id
+1. Aller sur http://localhost:5174/ride-tracking/:id
 2. Vérifier: Statut passe à "TERMINÉE"
 3. Vérifier: Affichage du tarif final
 4. Vérifier: Formulaire d'évaluation s'affiche
