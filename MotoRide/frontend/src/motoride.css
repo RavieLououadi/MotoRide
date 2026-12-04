@@ -1514,6 +1514,492 @@ hr {
   gap: 12px;
 }
 
+/* Espacement professionnel des pages et des tableaux */
+.app-content main {
+  min-width: 0;
+  line-height: 1.55;
+}
+
+.app-content main > header,
+.admin-page-header,
+.profile-page > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.app-content main > header p,
+.admin-page-header p,
+.profile-page > header p,
+.driver-statistics-page > p,
+.driver-evaluations-page > p,
+.driver-motos-page > p,
+.admin-users-page > header p,
+.admin-drivers-page > header p,
+.admin-motos-page > header p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.admin-page,
+.admin-users-page,
+.admin-drivers-page,
+.admin-motos-page,
+.driver-motos-page,
+.driver-statistics-page,
+.driver-evaluations-page {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 4px;
+}
+
+.admin-page-header,
+.admin-content-card,
+.admin-summary-card,
+.admin-success-message,
+.admin-error-message,
+.driver-moto-card,
+.driver-statistics-card,
+.driver-evaluations-summary,
+.driver-evaluation-card,
+.ride-request-form,
+.ride-request-map-panel,
+.ride-tracking-route,
+.ride-tracking-details,
+.ride-tracking-progress,
+.profile-identity-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.admin-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-summary-card {
+  display: grid;
+  gap: 8px;
+  min-height: 92px;
+  align-content: center;
+  padding: 18px;
+}
+
+.admin-summary-card span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.admin-summary-card strong {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.admin-content-card {
+  padding: 22px;
+}
+
+.admin-content-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-content-heading p {
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.admin-toolbar {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 220px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-toolbar input,
+.admin-toolbar select,
+.admin-users-page input,
+.admin-drivers-page input,
+.driver-motos-page input,
+.driver-motos-page select,
+.admin-motos-page input,
+.admin-motos-page select,
+.admin-motos-page textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.admin-table {
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  height: 58px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.admin-table th {
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-status.pending,
+.admin-status--pending {
+  border-color: var(--status-in-progress);
+  color: var(--status-in-progress);
+  background: rgba(210, 177, 111, 0.12);
+}
+
+.admin-status.validated,
+.admin-status--approved {
+  border-color: var(--status-completed);
+  color: var(--status-completed);
+  background: rgba(130, 182, 154, 0.12);
+}
+
+.admin-status.refused,
+.admin-status--rejected {
+  border-color: var(--status-cancelled);
+  color: var(--status-cancelled);
+  background: rgba(216, 143, 136, 0.12);
+}
+
+.admin-action-button,
+.admin-secondary-button,
+.admin-primary-button,
+.admin-danger-button,
+.admin-close-button {
+  min-height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 9px 14px;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.admin-primary-button {
+  border-color: var(--orange);
+  color: #171d22;
+  background: var(--orange);
+  font-weight: 800;
+}
+
+.admin-danger-button {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(216, 143, 136, 0.10);
+  font-weight: 800;
+}
+
+.admin-close-button {
+  width: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.admin-modal {
+  width: min(940px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 26px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-popover);
+}
+
+.admin-modal-header {
+  min-height: 72px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-request-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.admin-request-details p {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-form {
+  max-width: none;
+  margin-top: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.admin-form h3 {
+  margin-bottom: 2px;
+}
+
+.admin-refusal-form {
+  margin-top: 16px;
+}
+
+.admin-success-message,
+.admin-error-message {
+  padding: 14px 16px;
+}
+
+.admin-success-message {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.admin-error-message,
+.admin-loading,
+.admin-empty {
+  color: var(--danger);
+}
+
+.admin-loading,
+.admin-empty {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  background: var(--surface-soft);
+}
+
+/* Espacement des pages conducteur */
+.driver-motos-page > a,
+.driver-statistics-page > a,
+.driver-evaluations-page > a,
+.ride-history > a,
+.driver-history-page > a,
+.ride-request-back,
+.ride-request-footer-link {
+  width: fit-content;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.driver-motos-page > hr,
+.driver-statistics-page > hr,
+.driver-evaluations-page > hr,
+.admin-page > hr {
+  margin: 4px 0;
+}
+
+.driver-moto-card,
+.driver-statistics-card,
+.driver-evaluation-card {
+  padding: 20px;
+}
+
+.driver-moto-card h3,
+.driver-statistics-card h2,
+.driver-statistics-card h3,
+.driver-evaluation-card h3 {
+  margin-bottom: 10px;
+}
+
+.driver-moto-card p,
+.driver-statistics-card p,
+.driver-evaluation-card p {
+  margin: 7px 0 0;
+}
+
+.driver-motos-upload-field {
+  display: grid;
+  gap: 8px;
+  max-width: 620px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.driver-motos-upload-field label {
+  font-weight: 800;
+}
+
+.driver-motos-page form {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.driver-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.driver-statistics-card__value {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.driver-statistics-monthly {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.driver-evaluations-summary {
+  max-width: 420px;
+  padding: 22px;
+  text-align: center;
+}
+
+.driver-evaluations-summary h2 {
+  margin-bottom: 10px;
+}
+
+.driver-evaluations-summary__score {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--orange);
+}
+
+.driver-evaluations-list {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.driver-evaluations-list__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.driver-evaluation-card {
+  min-width: 0;
+}
+
+.driver-evaluations-stars {
+  color: var(--warning);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.client-empty-rides,
+.empty-state {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.driver-section,
+.client-overview-grid,
+.client-map-panel,
+.ride-history > section,
+.ride-tracking-details,
+.ride-tracking-route {
+  scroll-margin-top: 20px;
+}
+
+/* Retour en grille sur écrans étroits */
+@media (max-width: 1100px) {
+  .admin-summary-grid,
+  .driver-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-request-details {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 
 .visually-hidden {
@@ -1555,7 +2041,9 @@ hr {
   .client-overview-grid,
   .client-map-panel__body,
   .ride-request-layout,
-  .auth-page {
+  .auth-page,
+  .admin-toolbar,
+  .driver-evaluations-list__items {
     grid-template-columns: 1fr;
   }
 

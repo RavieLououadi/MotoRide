@@ -256,6 +256,12 @@ function AdminMotosPage() {
     return "pending";
   }
 
+  function statusLabel(status) {
+    if (status === "VALIDEE") return "Validée";
+    if (status === "REFUSEE") return "Refusée";
+    return "En attente";
+  }
+
   return (
     <main className="admin-page">
       <header className="admin-page-header">
@@ -382,7 +388,7 @@ function AdminMotosPage() {
 
                     <td>
                       <span className={`admin-status ${statusClass(request.statut)}`}>
-                        {request.statut.replace("_", " ")}
+                        {statusLabel(request.statut)}
                       </span>
                     </td>
 
@@ -453,7 +459,7 @@ function AdminMotosPage() {
               <p>
                 <strong>Statut :</strong>{" "}
                 <span className={`admin-status ${statusClass(selectedRequest.statut)}`}>
-                  {selectedRequest.statut.replace("_", " ")}
+                  {statusLabel(selectedRequest.statut)}
                 </span>
               </p>
 
