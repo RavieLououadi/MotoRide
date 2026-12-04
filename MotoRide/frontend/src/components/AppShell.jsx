@@ -4,6 +4,7 @@ import { useAuth } from "../context/useAuth";
 import Brand from "./Brand";
 import ProfileAvatar from "./ProfileAvatar";
 import PageGuide from "./PageGuide";
+import { useTheme } from "../context/useTheme";
 
 const navigationByRole = {
   CLIENT: [
@@ -65,6 +66,7 @@ function getPageTitle(pathname, role) {
 
 function AppShell({ role }) {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const navigation = useMemo(() => navigationByRole[role] || [], [role]);
@@ -122,6 +124,21 @@ function AppShell({ role }) {
               <small>{user?.email || roleLabels[role]}</small>
             </span>
           </Link>
+          <button
+            type="button"
+            className="app-sidebar__theme"
+            onClick={toggleTheme}
+            aria-pressed={theme === "dark"}
+          >
+            <span>{theme === "dark" ? "Mode clair" : "Mode sombre"}</span>
+          </button>
+          <button
+            type="button"
+            className="app-sidebar__logout"
+            onClick={handleLogout}
+          >
+            Déconnexion
+          </button>
         </div>
       </aside>
 
@@ -170,6 +187,15 @@ function AppShell({ role }) {
           </div>
 
           <div className="app-topbar__actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}
+              aria-pressed={theme === "dark"}
+            >
+              {theme === "dark" ? "Clair" : "Sombre"}
+            </button>
             <Link
               to={role === "CONDUCTEUR" ? "/driver/profile" : role === "ADMIN" ? "/admin" : "/client/profile"}
               className="app-topbar__profile"

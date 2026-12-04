@@ -1,15 +1,24 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import ThemeContext from "./theme-context-value";
-const themeContextValue = Object.freeze({ theme: "light" });
 
 export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem("motoride-theme");
+    return savedTheme === "dark" ? "dark" : "light";
+  });
+
   useEffect(() => {
-    document.documentElement.dataset.theme = "light";
-    document.documentElement.dataset.themePreference = "light";
-  }, []);
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themePreference = theme;
+    window.localStorage.setItem("motoride-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
+  };
 
   return (
-    <ThemeContext.Provider value={themeContextValue}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
