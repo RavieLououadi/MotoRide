@@ -197,12 +197,14 @@ export async function finishRide(rideId, token) {
 
 export async function submitMotoDocuments(
   carteGrise,
+  permis,
   assurance,
   token
 ) {
   const formData = new FormData();
 
   formData.append("carte_grise", carteGrise);
+  formData.append("permis", permis);
   formData.append("assurance", assurance);
 
   return apiRequest(

@@ -12,6 +12,7 @@ function DriverMotosPage() {
   const { token } = useAuth();
 
   const [carteGrise, setCarteGrise] = useState(null);
+  const [permis, setPermis] = useState(null);
   const [assurance, setAssurance] = useState(null);
 
   const [requests, setRequests] = useState([]);
@@ -56,8 +57,8 @@ function DriverMotosPage() {
     setMessage("");
     setError("");
 
-    if (!carteGrise || !assurance) {
-      setError("Veuillez sélectionner les deux documents.");
+    if (!carteGrise || !permis || !assurance) {
+      setError("Veuillez sélectionner la carte grise, le permis et l'assurance.");
       return;
     }
 
@@ -66,6 +67,7 @@ function DriverMotosPage() {
 
       const data = await submitMotoDocuments(
         carteGrise,
+        permis,
         assurance,
         token
       );
@@ -73,6 +75,7 @@ function DriverMotosPage() {
       setMessage(data.message);
 
       setCarteGrise(null);
+      setPermis(null);
       setAssurance(null);
 
       event.target.reset();
@@ -198,9 +201,6 @@ function DriverMotosPage() {
             <label>
               Carte grise
             </label>
-
-            <br />
-
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"
@@ -209,15 +209,41 @@ function DriverMotosPage() {
               }
               required
             />
+            {assurance && (
+              <span className="document-file-preview">
+                {assurance.name} · {Math.ceil(assurance.size / 1024)} Ko
+              </span>
+            )}
+            {carteGrise && (
+              <span className="document-file-preview">
+                {carteGrise.name} · {Math.ceil(carteGrise.size / 1024)} Ko
+              </span>
+            )}
+          </div>
+
+          <div className="driver-motos-upload-field">
+            <label>
+              Permis de conduire
+            </label>
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              onChange={(event) =>
+                setPermis(event.target.files[0] || null)
+              }
+              required
+            />
+            {permis && (
+              <span className="document-file-preview">
+                {permis.name} · {Math.ceil(permis.size / 1024)} Ko
+              </span>
+            )}
           </div>
 
           <div className="driver-motos-upload-field">
             <label>
               Attestation d'assurance
             </label>
-
-            <br />
-
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"

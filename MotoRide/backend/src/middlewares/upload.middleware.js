@@ -67,11 +67,12 @@ const multerUpload = multer({
   fileFilter,
   limits: {
     fileSize: 5 * 1024 * 1024,
-    files: 2,
+    files: 3,
     fields: 0
   }
 }).fields([
   { name: "carte_grise", maxCount: 1 },
+  { name: "permis", maxCount: 1 },
   { name: "assurance", maxCount: 1 }
 ]);
 
@@ -116,8 +117,8 @@ function uploadMotoDocuments(req, res, next) {
 
     (async () => {
       const files = Object.values(req.files || {}).flat();
-      if (files.length !== 2) {
-        throw new Error("Les deux documents obligatoires doivent être transmis.");
+      if (files.length !== 3) {
+        throw new Error("La carte grise, le permis et l'attestation d'assurance sont obligatoires.");
       }
 
       for (const file of files) {

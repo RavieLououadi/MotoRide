@@ -28,6 +28,14 @@ function AdminMotosPage() {
 
   const [filter, setFilter] = useState("TOUTES");
   const [search, setSearch] = useState("");
+  const [documentPreview, setDocumentPreview] = useState(null);
+  const [verificationChecks, setVerificationChecks] = useState({
+    readable: false,
+    identity: false,
+    licence: false,
+    registration: false,
+    insurance: false
+  });
 
   const fetchRequests = useCallback(async () => {
     try {
@@ -92,6 +100,14 @@ function AdminMotosPage() {
       });
 
       setMotifRefus("");
+      setDocumentPreview(null);
+      setVerificationChecks({
+        readable: false,
+        identity: false,
+        licence: false,
+        registration: false,
+        insurance: false
+      });
     } catch (err) {
       setError(err.message);
     }
@@ -99,6 +115,8 @@ function AdminMotosPage() {
 
   async function openDocument(type) {
     try {
+      setError("");
+      setDocumentPreview(null);
       const response = await fetch(
         `${API_BASE_URL}/motos/admin/requests/${selectedRequest.id_demande_moto}/documents/${type}`,
         {
@@ -115,12 +133,16 @@ function AdminMotosPage() {
 
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-
-      window.open(url, "_blank");
-
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-      }, 60000);
+      setDocumentPreview({
+        url,
+        type,
+        mimeType: blob.type,
+        name: type === "permis"
+          ? "Permis de conduire"
+          : type === "carte-grise"
+            ? "Carte grise"
+            : "Attestation d'assurance"
+      });
 
     } catch (err) {
       setError(err.message);
@@ -141,6 +163,12 @@ function AdminMotosPage() {
 
     if (!selectedRequest) return;
 
+    const allDocumentsChecked = Object.values(verificationChecks).every(Boolean);
+    if (!allDocumentsChecked) {
+      setError("Confirmez chaque point du contrôle documentaire avant de valider.");
+      return;
+    }
+
     try {
       setActionLoading(true);
       setError("");
@@ -156,7 +184,11 @@ function AdminMotosPage() {
           },
           body: JSON.stringify({
             ...motoData,
-            annee: Number(motoData.annee)
+            annee: Number(motoData.annee),
+            verification_documentaire: {
+              documents_verifies: true,
+              controles: verificationChecks
+            }
           })
         }
       );
@@ -429,7 +461,13 @@ function AdminMotosPage() {
               <button
                 type="button"
                 className="admin-close-button"
-                onClick={() => setSelectedRequest(null)}
+                onClick={() => {
+                  if (documentPreview?.url) {
+                    window.URL.revokeObjectURL(documentPreview.url);
+                  }
+                  setDocumentPreview(null);
+                  setSelectedRequest(null);
+                }}
               >
                 ×
               </button>
@@ -483,11 +521,87 @@ function AdminMotosPage() {
               <button
                 type="button"
                 className="admin-secondary-button"
+                onClick={() => openDocument("permis")}
+              >
+                Voir le permis
+              </button>
+
+              <button
+                type="button"
+                className="admin-secondary-button"
                 onClick={() => openDocument("assurance")}
               >
                 Voir l'assurance
               </button>
             </div>
+
+            {documentPreview && (
+              <section className="document-preview" aria-label={documentPreview.name}>
+                <div className="document-preview__heading">
+                  <h3>{documentPreview.name}</h3>
+                  <button
+                    type="button"
+                    className="admin-secondary-button"
+                    onClick={() => {
+                      window.URL.revokeObjectURL(documentPreview.url);
+                      setDocumentPreview(null);
+                    }}
+                  >
+                    Fermer l'aperçu
+                  </button>
+                </div>
+                {documentPreview.mimeType === "application/pdf" ? (
+                  <object
+                    className="document-preview__viewer"
+                    data={documentPreview.url}
+                    type="application/pdf"
+                    aria-label={`Aperçu de ${documentPreview.name}`}
+                  >
+                    <p>
+                      Le navigateur ne peut pas afficher ce PDF.{" "}
+                      <a href={documentPreview.url} target="_blank" rel="noreferrer">
+                        Ouvrir dans un nouvel onglet
+                      </a>
+                    </p>
+                  </object>
+                ) : (
+                  <img
+                    className="document-preview__image"
+                    src={documentPreview.url}
+                    alt={documentPreview.name}
+                  />
+                )}
+              </section>
+            )}
+
+            {selectedRequest.statut === "EN_ATTENTE" && (
+              <section className="document-checklist" aria-labelledby="document-checklist-title">
+                <h3 id="document-checklist-title">Contrôle manuel des documents</h3>
+                <p>
+                  Vérifiez les documents avec attention. Cette application contrôle le format technique,
+                  mais la vérification de l'authenticité reste une responsabilité humaine.
+                </p>
+                {[
+                  ["readable", "Les documents sont lisibles et complets."],
+                  ["identity", "Le nom du conducteur correspond dans les pièces."],
+                  ["licence", "Le permis est visible, lisible et compatible avec la conduite."],
+                  ["registration", "La carte grise correspond aux informations de la moto."],
+                  ["insurance", "L'assurance est lisible et semble valable."]
+                ].map(([key, label]) => (
+                  <label className="document-checklist__item" key={key}>
+                    <input
+                      type="checkbox"
+                      checked={verificationChecks[key]}
+                      onChange={(event) => setVerificationChecks((previous) => ({
+                        ...previous,
+                        [key]: event.target.checked
+                      }))}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </section>
+            )}
 
             {selectedRequest.statut === "EN_ATTENTE" && (
               <>

@@ -18,7 +18,8 @@ test("all checked-in SQL migrations have an ordered and documented execution pla
   assert.deepEqual(sqlFiles, [
     "2026-11-07-add-profile-photo.sql",
     "2026-11-09-auth-and-ride-security.sql",
-    "2026-11-10-ride-tracking-pricing.sql"
+    "2026-11-10-ride-tracking-pricing.sql",
+    "2026-12-04-document-verification.sql"
   ]);
   for (const migration of sqlFiles) {
     assert.ok(documentation.includes(migration));

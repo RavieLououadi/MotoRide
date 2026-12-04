@@ -18,11 +18,13 @@ async function submitMotoDocuments(req, res) {
     const driverId = req.user?.id_utilisateur;
 
     const carteGrise = req.files?.carte_grise?.[0];
+    const permis = req.files?.permis?.[0];
     const assurance = req.files?.assurance?.[0];
 
     const result = await motoService.submitMotoDocuments(
       driverId,
       carteGrise,
+      permis,
       assurance
     );
 
@@ -148,6 +150,8 @@ async function getMotoDocument(req, res) {
 
     if (req.params.type === "carte-grise") {
       filename = request.chemin_carte_grise;
+    } else if (req.params.type === "permis") {
+      filename = request.chemin_permis;
     } else if (req.params.type === "assurance") {
       filename = request.chemin_assurance;
     } else {
@@ -195,6 +199,7 @@ async function getMotoDocument(req, res) {
 
 async function validateMotoRequest(req, res) {
   try {
+    req.body.verifie_par = req.user?.id_utilisateur;
     const result = await motoService.validateMotoRequest(
       req.params.id,
       req.body

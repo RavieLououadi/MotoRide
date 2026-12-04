@@ -30,6 +30,12 @@ appliquées. Aucune migration n'est exécutée automatiquement par l'application
      `TARIF_PAR_MIN_EUR` (0.15), `TARIF_MINIMUM_EUR` (5), optionnels dans `.env`.
      `OSRM_BASE_URL` permet de changer le serveur d'itinéraire.
 
+4. `2026-12-04-document-verification.sql`
+   - Ajoute le chemin du permis de conduire à chaque demande de moto.
+   - Ajoute les informations de contrôle documentaire, l'administrateur ayant
+     vérifié la demande et la date de vérification.
+   - Prérequis : table `demande_moto` présente.
+
 Les appliquer dans l'ordre des dates, une seule fois chacune, sur MySQL
 8.0.16 ou plus récent pour faire respecter `CHECK`. Ne pas les lancer sur une
 base dont le schéma a déjà ces changements sans comparer au préalable les
@@ -55,5 +61,5 @@ nouvelle base; ne pas relancer aveuglément le SQL.
 
 ## État d'exécution
 
-Les trois migrations listées ci-dessus sont documentées, mais leur exécution sur
+Les quatre migrations listées ci-dessus sont documentées, mais leur exécution sur
 la base locale ou de production doit être confirmée séparément par l'opérateur.

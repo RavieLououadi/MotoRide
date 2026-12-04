@@ -20,7 +20,7 @@ async function hasPendingMotoRequest(driverId) {
 }
 
 // Enregistrer une demande de validation de moto
-async function createMotoRequest(driverId, carteGrisePath, assurancePath) {
+async function createMotoRequest(driverId, carteGrisePath, permisPath, assurancePath) {
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
@@ -52,9 +52,9 @@ async function createMotoRequest(driverId, carteGrisePath, assurancePath) {
 
     const [result] = await connection.execute(
       `INSERT INTO demande_moto (
-        id_conducteur, chemin_carte_grise, chemin_assurance, statut
-      ) VALUES (?, ?, ?, 'EN_ATTENTE')`,
-      [driverId, carteGrisePath, assurancePath]
+        id_conducteur, chemin_carte_grise, chemin_permis, chemin_assurance, statut
+      ) VALUES (?, ?, ?, ?, 'EN_ATTENTE')`,
+      [driverId, carteGrisePath, permisPath, assurancePath]
     );
     await connection.commit();
     return {
@@ -121,6 +121,7 @@ async function getAdminMotoRequests() {
       d.id_demande_moto,
       d.id_conducteur,
       d.chemin_carte_grise,
+      d.chemin_permis,
       d.chemin_assurance,
       d.statut,
       d.motif_refus,
@@ -148,6 +149,7 @@ async function getMotoRequestById(requestId) {
       d.id_demande_moto,
       d.id_conducteur,
       d.chemin_carte_grise,
+      d.chemin_permis,
       d.chemin_assurance,
       d.statut,
       d.motif_refus,
@@ -226,10 +228,17 @@ async function validateMotoRequest(requestId, motoData) {
       `UPDATE demande_moto
        SET statut = 'VALIDEE',
            motif_refus = NULL,
-           date_traitement = CURRENT_TIMESTAMP
+           date_traitement = CURRENT_TIMESTAMP,
+           verification_documentaire = ?,
+           verifie_par = ?,
+           verifie_at = CURRENT_TIMESTAMP
        WHERE id_demande_moto = ?
          AND statut = 'EN_ATTENTE'`,
-      [requestId]
+      [
+        JSON.stringify(motoData.verification_documentaire),
+        motoData.verifie_par,
+        requestId
+      ]
     );
 
     if (updateResult.affectedRows !== 1) {

@@ -26,12 +26,12 @@ function validateId(value, label = "Identifiant") {
 // ==========================================
 
 // Déposer les justificatifs de la moto
-async function submitMotoDocuments(driverId, carteGrise, assurance) {
+async function submitMotoDocuments(driverId, carteGrise, permis, assurance) {
   const id = validateId(driverId, "Identifiant du conducteur");
 
-  if (!carteGrise || !assurance) {
+  if (!carteGrise || !permis || !assurance) {
     throw businessError(
-      "La carte grise et l'attestation d'assurance sont obligatoires."
+      "La carte grise, le permis et l'attestation d'assurance sont obligatoires."
     );
   }
 
@@ -39,6 +39,7 @@ async function submitMotoDocuments(driverId, carteGrise, assurance) {
     return await motoRepository.createMotoRequest(
       id,
       carteGrise.filename,
+      permis.filename,
       assurance.filename
     );
   } catch (error) {
@@ -109,6 +110,18 @@ async function validateMotoRequest(requestId, motoData) {
     : "";
   const couleur = typeof motoData.couleur === "string" ? motoData.couleur.trim() : "";
   const annee = Number(motoData.annee);
+  const verification = motoData.verification_documentaire;
+  const controls = verification?.controles;
+
+  if (
+    verification?.documents_verifies !== true ||
+    !controls ||
+    !Object.values(controls).every((checked) => checked === true)
+  ) {
+    throw businessError(
+      "Le contrôle manuel des trois documents est obligatoire avant la validation."
+    );
+  }
 
   if (!marque || !modele || !immatriculation || !couleur) {
     throw businessError(
@@ -162,7 +175,9 @@ async function validateMotoRequest(requestId, motoData) {
     modele,
     immatriculation,
     annee,
-    couleur
+    couleur,
+    verification_documentaire: verification,
+    verifie_par: Number(motoData.verifie_par)
   });
 }
 
