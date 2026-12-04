@@ -3,19 +3,19 @@
    ============================================ */
 
 .active-ride-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: none;
   overflow: hidden;
   margin-bottom: 1rem;
-  transition: all 0.3s ease;
-  border: 2px solid #eee;
+  transition: none;
+  border: 1px solid var(--line);
 }
 
 .active-ride-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  border-color: #667eea;
-  transform: translateY(-2px);
+  box-shadow: none;
+  border-color: var(--line-strong);
+  transform: none;
 }
 
 .active-ride-card.status-acceptee {
@@ -32,8 +32,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .client-info {
@@ -114,7 +115,16 @@
 }
 
 .route-marker {
-  font-size: 1.4rem;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 800;
   flex-shrink: 0;
 }
 
@@ -155,7 +165,7 @@
 .route-line {
   width: 2px;
   height: 30px;
-  background: linear-gradient(180deg, #667eea, #764ba2);
+  background: var(--line-strong);
 }
 
 /* METRICS */
@@ -177,7 +187,7 @@
 }
 
 .metric-icon {
-  font-size: 1.2rem;
+  display: none;
 }
 
 .metric-content {
@@ -223,25 +233,27 @@
 .btn-action {
   flex: 1;
   padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  transition: none;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .btn-start {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #171d22;
+  box-shadow: none;
 }
 
 .btn-start:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transform: none;
+  box-shadow: none;
+  background: var(--orange-hover);
 }
 
 .btn-start:disabled {
@@ -250,14 +262,16 @@
 }
 
 .btn-end {
-  background: linear-gradient(135deg, #ff6b6b, #ff5252);
-  color: white;
-  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+  border-color: var(--danger);
+  background: var(--surface);
+  color: var(--danger);
+  box-shadow: none;
 }
 
 .btn-end:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+  transform: none;
+  box-shadow: none;
+  background: var(--surface-soft);
 }
 
 .btn-end:disabled {
@@ -266,7 +280,7 @@
 }
 
 .btn-action:active:not(:disabled) {
-  transform: translateY(0);
+  transform: none;
 }
 
 .btn-action.loading {

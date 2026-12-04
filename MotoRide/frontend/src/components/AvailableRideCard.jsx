@@ -40,15 +40,15 @@ export default function AvailableRideCard({
       <div className="card-header">
         <div className="client-info">
           <div className="client-name">{clientName}</div>
-          <div className="client-contact">📞 {clientPhone}</div>
+          <div className="client-contact">Téléphone : {clientPhone}</div>
         </div>
-        <div className="time-badge">🕐 {requestTime}</div>
+        <div className="time-badge">Demandée à {requestTime}</div>
       </div>
 
       {/* ROUTE */}
       <div className="card-route-section">
         <div className="route-item">
-          <div className="route-marker">📍</div>
+          <div className="route-marker" aria-hidden="true">1</div>
           <div className="route-details">
             <div className="route-label">Départ</div>
             <div className="route-address">{departureAddress}</div>
@@ -60,7 +60,7 @@ export default function AvailableRideCard({
         </div>
 
         <div className="route-item">
-          <div className="route-marker">🎯</div>
+          <div className="route-marker" aria-hidden="true">2</div>
           <div className="route-details">
             <div className="route-label">Destination</div>
             <div className="route-address">{destinationAddress}</div>
@@ -71,7 +71,7 @@ export default function AvailableRideCard({
       {/* METRICS */}
       <div className="card-metrics">
         <div className="metric-item">
-          <div className="metric-icon">📏</div>
+          <div className="metric-icon" aria-hidden="true"></div>
           <div className="metric-content">
             <div className="metric-label">Distance</div>
             <div className="metric-value">{distanceKm} km</div>
@@ -81,7 +81,7 @@ export default function AvailableRideCard({
         <div className="metric-divider"></div>
 
         <div className="metric-item">
-          <div className="metric-icon">⏱️</div>
+          <div className="metric-icon" aria-hidden="true"></div>
           <div className="metric-content">
             <div className="metric-label">Durée</div>
             <div className="metric-value">{duration} min</div>
@@ -91,7 +91,7 @@ export default function AvailableRideCard({
         <div className="metric-divider"></div>
 
         <div className="metric-item">
-          <div className="metric-icon">💶</div>
+          <div className="metric-icon" aria-hidden="true"></div>
           <div className="metric-content">
             <div className="metric-label">Tarif</div>
             <div className="metric-value-highlighted">

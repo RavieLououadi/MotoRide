@@ -122,12 +122,12 @@ export default function RideDetailsPanel({ ride, showDriver = false, showMap = f
                 </div>
                 {ride.client_telephone && (
                   <div className="client-contact">
-                    📞 {ride.client_telephone}
+                    Téléphone : {ride.client_telephone}
                   </div>
                 )}
                 {ride.client_email && (
                   <div className="client-contact">
-                    ✉️ {ride.client_email}
+                    E-mail : {ride.client_email}
                   </div>
                 )}
               </div>
@@ -146,12 +146,12 @@ export default function RideDetailsPanel({ ride, showDriver = false, showMap = f
                 </div>
                 {ride.driver_phone && (
                   <div className="driver-contact">
-                    📞 {ride.driver_phone}
+                    Téléphone : {ride.driver_phone}
                   </div>
                 )}
                 {ride.driver_rating && (
                   <div className="driver-rating">
-                    ⭐ {ride.driver_rating}/5.0
+                    Note : {ride.driver_rating}/5
                   </div>
                 )}
               </div>

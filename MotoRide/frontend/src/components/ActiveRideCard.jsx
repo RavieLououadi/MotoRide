@@ -41,7 +41,7 @@ export default function ActiveRideCard({
       {/* ROUTE SECTION */}
       <div className="card-route-section">
         <div className="route-item">
-          <div className="route-marker">📍</div>
+          <div className="route-marker" aria-hidden="true">1</div>
           <div className="route-details">
             <div className="route-label">Départ</div>
             <div className="route-address" title={ride.adresse_depart}>
@@ -55,7 +55,7 @@ export default function ActiveRideCard({
         </div>
 
         <div className="route-item">
-          <div className="route-marker">🎯</div>
+          <div className="route-marker" aria-hidden="true">2</div>
           <div className="route-details">
             <div className="route-label">Destination</div>
             <div className="route-address" title={ride.adresse_destination}>
@@ -68,7 +68,7 @@ export default function ActiveRideCard({
       {/* METRICS */}
       <div className="card-metrics">
         <div className="metric-item">
-          <div className="metric-icon">📏</div>
+          <div className="metric-icon" aria-hidden="true"></div>
           <div className="metric-content">
             <span className="metric-label">Distance</span>
             <span className="metric-value">{distance}</span>
@@ -78,7 +78,7 @@ export default function ActiveRideCard({
         <div className="metric-divider"></div>
 
         <div className="metric-item">
-          <div className="metric-icon">⏱️</div>
+          <div className="metric-icon" aria-hidden="true"></div>
           <div className="metric-content">
             <span className="metric-label">Durée</span>
             <span className="metric-value">{duration}</span>
@@ -88,7 +88,7 @@ export default function ActiveRideCard({
         <div className="metric-divider"></div>
 
         <div className="metric-item">
-          <div className="metric-icon">💰</div>
+          <div className="metric-icon" aria-hidden="true"></div>
           <div className="metric-content">
             <span className="metric-label">Tarif</span>
             <span className="metric-value-highlighted">{price}</span>
@@ -119,7 +119,6 @@ export default function ActiveRideCard({
       {isStarted && driverPosition && (
         <div className="card-position">
           <div className="position-header">
-            <span className="position-icon">📍</span>
             <span className="position-title">Votre position</span>
           </div>
           <div className="position-coords">

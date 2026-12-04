@@ -177,11 +177,11 @@ function RideTrackingPage() {
 
         {hasRideCoordinates ? (
           <p className="ride-tracking-map-info">
-            ✓ Carte disponible - Les détails complets s'affichent ci-dessous
+            Carte disponible - Les détails complets s'affichent ci-dessous
           </p>
         ) : (
           <p className="ride-tracking-map-unavailable">
-            ⚠️ La carte n'est pas disponible pour cette course.
+            La carte n'est pas disponible pour cette course.
           </p>
         )}
       </section>
@@ -212,7 +212,7 @@ function RideTrackingPage() {
 
         {ride.statut === "EN_COURS" && (
           <div className="ride-tracking-progress">
-            <h3>📊 Progression du trajet</h3>
+            <h3>Progression du trajet</h3>
             {ride.suivi ? (
               <>
                 <progress max="100" value={ride.suivi.progression_pct}>
@@ -223,7 +223,7 @@ function RideTrackingPage() {
                 <p>Temps restant : {formatMinutes(ride.suivi.temps_restant_min)}</p>
               </>
             ) : (
-              <p>⏳ En attente de la position du conducteur…</p>
+              <p>En attente de la position du conducteur…</p>
             )}
           </div>
         )}

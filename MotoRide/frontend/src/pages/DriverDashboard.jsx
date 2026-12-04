@@ -336,12 +336,12 @@ function DriverDashboard() {
                           checked={sharePosition}
                           onChange={(event) => setSharePosition(event.target.checked)}
                         />
-                        📍 Partager ma position avec le client
+                        Partager ma position avec le client
                       </label>
 
                       {positionError && (
                         <p className="feedback-message feedback-message--error" role="alert">
-                          ⚠️ {positionError}
+                          {positionError}
                         </p>
                       )}
                     </div>
