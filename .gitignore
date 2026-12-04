@@ -1,0 +1,16 @@
+**/.env
+**/.env.*
+!**/.env.example
+
+**/node_modules/
+**/dist/
+**/.vite/
+**/backups/
+**/src/uploads/
+**/*.log
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.session/

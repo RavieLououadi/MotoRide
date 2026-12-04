@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <linearGradient id="background" x1="62" y1="28" x2="842" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D2934"/>
+      <stop offset="1" stop-color="#10171E"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="355" y1="282" x2="645" y2="405" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB178"/>
+      <stop offset=".48" stop-color="#F07842"/>
+      <stop offset="1" stop-color="#B8462E"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="310" y1="293" x2="600" y2="454" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AAB8C0"/>
+      <stop offset=".48" stop-color="#465660"/>
+      <stop offset="1" stop-color="#D1D8DB"/>
+    </linearGradient>
+    <linearGradient id="tire" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#29343B"/>
+      <stop offset=".5" stop-color="#080D11"/>
+      <stop offset="1" stop-color="#3C4951"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="0" cy="0" r="1" gradientTransform="matrix(0 255 -370 0 478 334)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D76C3D" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#D76C3D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="170" y="426" width="560" height="72" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="600" rx="28" fill="url(#background)"/>
+  <rect width="900" height="600" rx="28" fill="url(#ambient)"/>
+  <circle cx="450" cy="330" r="235" stroke="#D7E0E5" stroke-opacity=".055"/>
+  <circle cx="450" cy="330" r="195" stroke="#D7E0E5" stroke-opacity=".045"/>
+  <path d="M66 489h768" stroke="#83919A" stroke-opacity=".18"/>
+  <ellipse cx="450" cy="466" rx="250" ry="17" fill="#030609" fill-opacity=".72" filter="url(#shadow)"/>
+
+  <text x="450" y="126" fill="#F4F6F7" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="750" letter-spacing="-3.5" text-anchor="middle">
+    Moto<tspan fill="#F08A59">Ride</tspan>
+  </text>
+  <path d="M390 148h120" stroke="url(#orange)" stroke-linecap="round" stroke-width="3"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="278" cy="404" r="68" fill="url(#tire)" stroke="#56636B" stroke-width="4"/>
+    <circle cx="278" cy="404" r="53" stroke="#AAB4BA" stroke-opacity=".46" stroke-width="2"/>
+    <circle cx="278" cy="404" r="41" stroke="#697780" stroke-opacity=".72" stroke-width="2"/>
+    <circle cx="278" cy="404" r="8" fill="#E87543" stroke="#F8AF7A" stroke-width="2"/>
+    <path d="m278 365 0 78m-38-39h77m-66-28 55 56m0-56-55 56" stroke="#71808A" stroke-opacity=".7" stroke-width="2"/>
+
+    <circle cx="633" cy="404" r="68" fill="url(#tire)" stroke="#56636B" stroke-width="4"/>
+    <circle cx="633" cy="404" r="53" stroke="#AAB4BA" stroke-opacity=".46" stroke-width="2"/>
+    <circle cx="633" cy="404" r="41" stroke="#697780" stroke-opacity=".72" stroke-width="2"/>
+    <circle cx="633" cy="404" r="8" fill="#E87543" stroke="#F8AF7A" stroke-width="2"/>
+    <path d="m633 365 0 78m-38-39h77m-66-28 55 56m0-56-55 56" stroke="#71808A" stroke-opacity=".7" stroke-width="2"/>
+
+    <path d="m278 404 92-112 81 112H278l114-8 92-72 70 80h79" stroke="url(#metal)" stroke-width="11"/>
+    <path d="m368 294 83-1 48 26-38 22-65-5-36-25 8-17Z" fill="#18232B" stroke="#AAB8C0" stroke-width="4"/>
+    <path d="m402 301 48 1 36 18-40 12-55-4-23-14 34-13Z" fill="url(#orange)" stroke="#FFC18E" stroke-width="3"/>
+    <path d="m398 329 64 6-39 49-65-2 40-53Z" fill="#202C34" stroke="#89969D" stroke-width="4"/>
+
+    <path d="m465 326 46-5 41 34-14 48-55 14-50-33 32-58Z" fill="#28353D" stroke="url(#metal)" stroke-width="4"/>
+    <path d="m456 351 31-15 33 12-5 39-41 13-27-20 9-29Z" fill="#10171D" stroke="#7D8B93" stroke-width="3"/>
+    <path d="m471 358 24-11 20 9-4 23-25 9-18-12 3-18Z" stroke="#D9895D" stroke-opacity=".8" stroke-width="3"/>
+    <path d="m455 367-33 34 31 16 53-4" stroke="#A3AEB4" stroke-width="5"/>
+    <path d="m430 403-66 1-24-9" stroke="#C1C9CD" stroke-width="6"/>
+    <path d="m370 419 63 0 24-12" stroke="#707E86" stroke-width="7"/>
+    <path d="m374 410 44 0" stroke="#E87543" stroke-width="3"/>
+
+    <path d="m529 336 61-16 32 21 9 23-41 9-43-13-18-24Z" fill="url(#orange)" stroke="#FFB47D" stroke-width="4"/>
+    <path d="m580 327 22-46 34 0 16 15-24 5-18 33" fill="#202C34" stroke="url(#metal)" stroke-width="5"/>
+    <path d="m618 280 20-30 52-2" stroke="#C0C9CE" stroke-width="6"/>
+    <path d="m648 248 34-3" stroke="#707E86" stroke-width="5"/>
+    <path d="m644 291 30 3 19 18-39 0-22-9" fill="#E87543" stroke="#FFC18E" stroke-width="3"/>
+    <path d="m652 302 24 2" stroke="#FFE0C8" stroke-width="3"/>
+    <path d="m592 370 39 34-23-88" stroke="#AAB6BC" stroke-width="6"/>
+    <path d="m604 405 30-1" stroke="#F2A16F" stroke-width="4"/>
+
+    <path d="m355 282 22-24 79 0 35 28" stroke="#CAD1D5" stroke-width="8"/>
+    <path d="m380 258 11-27h57l13 27" fill="#161F26" stroke="#839098" stroke-width="4"/>
+    <path d="m391 231h58" stroke="#080D11" stroke-width="10"/>
+    <path d="m366 288-28-19h-25" stroke="#87949B" stroke-width="5"/>
+    <path d="m319 269-22 8" stroke="#E87543" stroke-width="4"/>
+    <path d="m516 321 23-11 18 2" stroke="#F5B181" stroke-width="4"/>
+    <path d="m277 470h75m243 0h76" stroke="#E87543" stroke-opacity=".82" stroke-width="3"/>
+  </g>
+
+  <path d="M178 514c88 18 456 18 544 0" stroke="#F08A59" stroke-opacity=".35" stroke-width="2"/>
+</svg>

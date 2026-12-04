@@ -1,0 +1,167 @@
+/* ============================================
+   DRIVER DASHBOARD - NEW STYLES
+   ============================================ */
+
+.driver-section {
+  margin-bottom: 3rem;
+}
+
+.driver-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border: 2px dashed #667eea;
+  border-radius: 12px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #666;
+}
+
+.empty-state p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.empty-state p:first-child {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.rides-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ride-wrapper {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ride-map-container {
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+.position-sharing-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 1rem;
+  transition: all 0.2s ease;
+}
+
+.position-sharing-toggle:hover {
+  background: #f5f5f5;
+  border: 1px solid #667eea;
+}
+
+.position-sharing-toggle input[type="checkbox"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+}
+
+.rides-history-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.section-link {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-link a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.section-link a:hover {
+  color: #764ba2;
+  gap: 0.75rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .driver-section {
+    margin-bottom: 2rem;
+  }
+
+  .driver-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state {
+    padding: 2rem 1rem;
+  }
+
+  .rides-list {
+    gap: 0.75rem;
+  }
+
+  .ride-wrapper {
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .driver-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .driver-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state {
+    padding: 1.5rem 1rem;
+  }
+
+  .empty-state p {
+    font-size: 0.95rem;
+  }
+
+  .rides-list {
+    gap: 0.5rem;
+  }
+
+  .ride-map-container {
+    padding: 1rem;
+  }
+
+  .position-sharing-toggle {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .position-sharing-toggle input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,654 @@
+:root {
+  --page: #171d22;
+  --surface: #20282f;
+  --surface-soft: #252f37;
+  --surface-raised: #2b353d;
+  --ink: #edf1f3;
+  --ink-soft: #c0c9cd;
+  --muted: #95a2a8;
+  --line: rgba(195, 209, 216, 0.16);
+  --line-strong: rgba(195, 209, 216, 0.28);
+  --orange: #d28a67;
+  --orange-hover: #e0a080;
+  --orange-soft: rgba(210, 138, 103, 0.14);
+  --success: #82b69a;
+  --danger: #d88f88;
+  --warning: #d2b16f;
+  --status-requested: #9db6c8;
+  --status-accepted: #86a9c7;
+  --status-in-progress: #d2b16f;
+  --status-completed: #82b69a;
+  --status-cancelled: #d88f88;
+  --shadow-card: none;
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --font: "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font);
+}
+
+a {
+  color: var(--orange-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(210, 138, 103, 0.45);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+hr {
+  height: 1px;
+  margin: 24px 0;
+  border: 0;
+  background: var(--line);
+}
+
+.app-shell,
+.app-shell::before,
+.app-sidebar,
+.app-topbar,
+.dashboard-welcome,
+.landing-hero,
+.landing-hero__visual,
+.dashboard-action-card,
+.service-overview,
+.service-overview__card,
+.admin-stat-card,
+.admin-menu-card,
+.admin-summary-card,
+.admin-content-card,
+.admin-welcome,
+.landing-about,
+.landing-step,
+.landing-driver,
+.auth-container,
+.login-container,
+.theme-settings,
+.profile-page > form,
+.client-statistics,
+.client-recent-rides,
+.client-map-panel,
+.ride-request-form,
+.ride-request-map-panel {
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  filter: none;
+}
+
+.app-shell::before,
+.app-content::before,
+.app-sidebar::before,
+.dashboard-welcome__orb,
+.landing-visual__spark,
+.profile-identity-card__light {
+  display: none;
+}
+
+.app-sidebar,
+.app-topbar,
+.dashboard-welcome,
+.dashboard-action-card,
+.service-overview,
+.service-overview__card,
+.admin-stat-card,
+.admin-menu-card,
+.admin-summary-card,
+.admin-content-card,
+.landing-about,
+.landing-step,
+.landing-driver,
+.auth-container,
+.login-container,
+.profile-page > form,
+.client-statistics,
+.client-recent-rides,
+.client-map-panel,
+.ride-request-form,
+.ride-request-map-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.app-topbar {
+  min-height: 72px;
+  box-shadow: none;
+}
+
+.app-topbar__title {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.app-navigation__link {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.app-navigation__link:hover {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.app-navigation__link.is-active {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--orange-soft);
+  box-shadow: inset 3px 0 var(--orange);
+}
+
+.app-navigation__index {
+  display: none;
+}
+
+.dashboard-welcome {
+  min-height: 150px;
+  background: var(--surface-raised);
+  border-left: 4px solid var(--orange);
+}
+
+.dashboard-welcome__copy p,
+.dashboard-welcome__identity span,
+.app-topbar__eyebrow {
+  color: var(--muted);
+}
+
+.dashboard-action-grid,
+.admin-statistics-grid,
+.driver-dashboard-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-action-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-statistics-grid,
+.driver-dashboard-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dashboard-action-card,
+.admin-stat-card,
+.driver-summary-metric {
+  min-width: 0;
+  padding: 18px;
+}
+
+.dashboard-action-card h3,
+.admin-stat-card h3,
+.driver-summary-metric strong {
+  margin-bottom: 8px;
+}
+
+.admin-stat-card strong,
+.driver-summary-metric strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.admin-stat-card p,
+.driver-summary-metric span {
+  color: var(--muted);
+}
+
+.admin-stat-card a,
+.dashboard-action-card a,
+.client-panel-heading a,
+.section-link a {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.client-recent-ride__icon,
+.dashboard-action-card__topline,
+.dashboard-action-card__icon,
+.admin-stat-card > span,
+.service-overview {
+  display: none;
+}
+
+.button-link,
+.app-content button,
+.ride-request-submit,
+.admin-modal__confirm,
+.admin-modal__cancel {
+  min-height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 10px 16px;
+  color: var(--ink);
+  background: var(--surface-raised);
+  box-shadow: none;
+  text-decoration: none;
+  transform: none;
+}
+
+.button-link--primary,
+.app-content button[type="submit"],
+.ride-request-submit,
+.admin-modal__confirm {
+  border-color: var(--orange);
+  color: #171d22;
+  background: var(--orange);
+}
+
+.button-link--primary:hover,
+.app-content button[type="submit"]:hover:not(:disabled),
+.ride-request-submit:hover:not(:disabled),
+.admin-modal__confirm:hover:not(:disabled) {
+  border-color: var(--orange-hover);
+  color: #171d22;
+  background: var(--orange-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+.button-link--secondary,
+.app-content button[type="button"],
+.admin-modal__cancel {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.app-content input,
+.app-content select,
+.app-content textarea,
+.auth-page input,
+.auth-page select,
+.auth-page textarea,
+.app-topbar__search input {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.app-content input:disabled,
+.app-content select:disabled,
+.app-content textarea:disabled,
+.app-content button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.app-content form,
+.auth-page form,
+.profile-page form,
+.admin-form {
+  display: grid;
+  gap: 14px;
+}
+
+.app-content form label,
+.auth-page form label,
+.profile-page form label,
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.app-content form button,
+.auth-page form button,
+.profile-page form button,
+.admin-form button {
+  justify-self: start;
+}
+
+.feedback-message,
+.admin-error,
+.dashboard-inline-status {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  background: var(--surface-soft);
+}
+
+.feedback-message--error,
+.admin-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.feedback-message--success {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.ride-status,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ride-status--demandee,
+.ride-status--requested {
+  border-color: var(--status-requested);
+  color: var(--status-requested);
+  background: rgba(157, 182, 200, 0.12);
+}
+
+.ride-status--acceptee,
+.ride-status--accepted {
+  border-color: var(--status-accepted);
+  color: var(--status-accepted);
+  background: rgba(134, 169, 199, 0.12);
+}
+
+.ride-status--en_cours,
+.ride-status--in_progress {
+  border-color: var(--status-in-progress);
+  color: var(--status-in-progress);
+  background: rgba(210, 177, 111, 0.12);
+}
+
+.ride-status--terminee,
+.ride-status--completed {
+  border-color: var(--status-completed);
+  color: var(--status-completed);
+  background: rgba(130, 182, 154, 0.12);
+}
+
+.ride-status--annulee,
+.ride-status--annulee_par_client,
+.ride-status--annulee_par_conducteur,
+.ride-status--cancelled {
+  border-color: var(--status-cancelled);
+  color: var(--status-cancelled);
+  background: rgba(216, 143, 136, 0.12);
+}
+
+.admin-modal {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-popover);
+}
+
+.admin-modal__backdrop {
+  background: rgba(10, 14, 16, 0.72);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.leaflet-container {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  filter: none;
+}
+
+.ride-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.ride-history-filters button {
+  min-height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.ride-history-filters button.is-active {
+  border-color: var(--orange);
+  color: var(--ink);
+  background: var(--orange-soft);
+}
+
+.ride-history,
+.driver-history-page,
+.ride-tracking-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.ride-history > section,
+.driver-history-card,
+.ride-cancel-dialog__panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.ride-history > section {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+
+.ride-history > section article,
+.driver-history-card {
+  padding: 18px;
+}
+
+.ride-history article,
+.ride-cancel-dialog__panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.confirm-dialog {
+  position: fixed;
+  z-index: 1001;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 14, 16, 0.72);
+}
+
+.confirm-dialog__panel {
+  width: min(480px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-popover);
+}
+
+.confirm-dialog__panel h2 {
+  margin-bottom: 10px;
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.confirm-dialog__actions button,
+.ride-cancel-dialog__actions button {
+  min-height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 9px 14px;
+  background: var(--surface);
+}
+
+.confirm-dialog__actions .button-danger,
+.ride-cancel-dialog__actions .button-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(216, 143, 136, 0.12);
+}
+
+.ride-cancel-dialog {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 14, 16, 0.72);
+}
+
+.ride-cancel-dialog__panel {
+  width: min(480px, 100%);
+  padding: 22px;
+}
+
+.ride-cancel-dialog__panel h2 {
+  margin-bottom: 10px;
+}
+
+.ride-cancel-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.button-danger {
+  border-color: var(--danger) !important;
+  color: var(--ink) !important;
+  background: rgba(216, 143, 136, 0.18) !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .app-shell {
+    padding: 12px;
+  }
+
+  .app-topbar {
+    min-height: 64px;
+  }
+
+  .dashboard-welcome {
+    min-height: 120px;
+  }
+
+  .dashboard-action-grid,
+  .admin-statistics-grid,
+  .driver-dashboard-summary,
+  .client-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
