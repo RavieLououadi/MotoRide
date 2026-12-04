@@ -7,7 +7,7 @@
   border-radius: 8px;
   box-shadow: none;
   overflow: hidden;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   transition: none;
   border: 1px solid var(--line);
 }
@@ -19,11 +19,11 @@
 }
 
 .active-ride-card.status-acceptee {
-  border-color: #4facfe;
+  border-left: 3px solid var(--status-accepted);
 }
 
 .active-ride-card.status-en_cours {
-  border-color: #43e97b;
+  border-left: 3px solid var(--status-in-progress);
 }
 
 /* HEADER */
@@ -31,7 +31,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem;
+  min-height: 58px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--surface-raised);
   color: var(--ink);
@@ -72,9 +73,9 @@
 
 /* STATUS SECTION */
 .status-section {
-  padding: 0.75rem 1.25rem;
-  background: #f9f9f9;
-  border-bottom: 1px solid #eee;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .status-badge {
@@ -98,16 +99,22 @@
 
 /* ROUTE SECTION */
 .card-route-section {
-  padding: 1.25rem;
-  background: #f9f9f9;
-  border-bottom: 1px solid #eee;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 112px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .route-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  gap: 8px;
+  margin-bottom: 0;
+  min-width: 0;
 }
 
 .route-item:last-child {
@@ -133,8 +140,9 @@
 }
 
 .route-label {
-  font-size: 0.75rem;
-  color: #999;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -142,29 +150,26 @@
 }
 
 .route-address {
-  font-size: 0.95rem;
-  color: #333;
-  font-weight: 500;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .route-line-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-  margin: 0.5rem 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .route-line {
-  width: 2px;
-  height: 30px;
+  width: 1px;
+  height: 48px;
   background: var(--line-strong);
 }
 
@@ -172,16 +177,17 @@
 .card-metrics {
   display: flex;
   justify-content: space-around;
-  padding: 1rem;
-  background: white;
-  border-top: 1px solid #eee;
+  min-height: 64px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
 
 .metric-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 2px;
   flex: 1;
   text-align: center;
 }
@@ -197,35 +203,35 @@
 }
 
 .metric-label {
-  font-size: 0.85rem;
-  color: #666;
+  font-size: 0.76rem;
+  color: var(--muted);
   font-weight: 500;
 }
 
 .metric-value {
-  font-size: 1rem;
-  color: #333;
+  font-size: 0.92rem;
+  color: var(--ink);
   font-weight: 700;
 }
 
 .metric-divider {
   width: 1px;
-  height: 40px;
-  background: #eee;
+  height: 36px;
+  background: var(--line);
   margin: 0 0.5rem;
 }
 
 .metric-value-highlighted {
-  color: #667eea;
+  color: var(--ink);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.92rem;
 }
 
 /* FOOTER / BUTTONS */
 .card-footer {
-  padding: 1rem 1.25rem;
-  background: #f9f9f9;
-  border-top: 1px solid #eee;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--line);
   display: flex;
   gap: 0.75rem;
 }
@@ -326,14 +332,28 @@
 /* RESPONSIVE */
 @media (max-width: 768px) {
   .card-header {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: 8px;
   }
 
   .ride-badge {
     margin-left: 0;
     align-self: flex-end;
+  }
+
+  .card-route-section {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .route-line-wrapper {
+    width: 100%;
+    height: 12px;
+  }
+
+  .route-line {
+    width: 48px;
+    height: 1px;
   }
 
   .card-metrics {

@@ -3,11 +3,12 @@
    ============================================ */
 
 .ride-details-panel {
-  background: var(--color-bg, #ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
   overflow: hidden;
-  margin-bottom: 1.5rem;
+  margin-bottom: 12px;
 }
 
 /* HEADER */
@@ -15,30 +16,31 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .ride-details-header.status-demandee {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-left: 3px solid var(--status-requested);
 }
 
 .ride-details-header.status-acceptee {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  border-left: 3px solid var(--status-accepted);
 }
 
 .ride-details-header.status-en_cours {
-  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  border-left: 3px solid var(--status-in-progress);
 }
 
 .ride-details-header.status-terminee {
-  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  border-left: 3px solid var(--status-completed);
 }
 
 .ride-details-header.status-annulee {
-  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-  color: #333;
+  border-left: 3px solid var(--status-cancelled);
 }
 
 .ride-status {
@@ -49,12 +51,13 @@
 
 .status-badge {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.3);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.9rem;
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
 }
 
 .ride-id {
@@ -74,8 +77,8 @@
 }
 
 .ride-section {
-  padding: 1.5rem;
-  border-bottom: 1px solid #eee;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .ride-section:last-child {
@@ -83,8 +86,8 @@
 }
 
 .section-title {
-  margin: 0 0 1rem 0;
-  font-size: 1.1rem;
+  margin: 0 0 10px 0;
+  font-size: 1rem;
   font-weight: 600;
   color: #333;
 }
@@ -92,37 +95,40 @@
 /* ROUTE SECTION */
 .route-details {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+  gap: 10px;
   align-items: center;
 }
 
 .location {
-  background: #f5f5f5;
-  padding: 1rem;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
+  min-width: 0;
+  background: var(--surface-soft);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  border-left: 3px solid var(--orange);
 }
 
 .location.destination {
-  border-left-color: #764ba2;
+  border-left-color: var(--status-accepted);
 }
 
 .location-label {
-  font-size: 0.85rem;
-  color: #666;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .location-address {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #333;
-  margin-bottom: 0.5rem;
-  line-height: 1.4;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .location-gps {
@@ -133,29 +139,29 @@
 
 .route-arrow {
   text-align: center;
-  font-size: 1.5rem;
-  color: #667eea;
+  font-size: 1rem;
+  color: var(--muted);
 }
 
 /* METRICS GRID */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
 }
 
 .metric-card {
-  background: #f5f5f5;
-  padding: 1rem;
-  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 10px;
+  border-radius: 6px;
   text-align: center;
-  border: 2px solid transparent;
-  transition: all 0.2s ease;
+  border: 1px solid var(--line);
+  transition: none;
 }
 
 .metric-card:hover {
-  border-color: #667eea;
-  background: #fafafa;
+  border-color: var(--line-strong);
+  background: var(--surface-soft);
 }
 
 .metric-card.completed {
@@ -203,18 +209,18 @@
 
 .price-label {
   font-weight: 500;
-  color: #666;
+  color: var(--muted);
 }
 
 .price-value {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #667eea;
+  color: var(--ink);
 }
 
 .price-value.final {
-  color: #4caf50;
-  font-size: 1.4rem;
+  color: var(--success);
+  font-size: 1.1rem;
 }
 
 .price-row.completed {
@@ -226,17 +232,18 @@
 
 /* TIMING SECTION */
 .timing-details {
-  background: #f5f5f5;
-  padding: 1rem;
-  border-radius: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 6px;
 }
 
 .timing-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #ddd;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .timing-row:last-child {
@@ -257,10 +264,11 @@
 
 /* CLIENT INFO */
 .client-info {
-  background: #f5f5f5;
-  padding: 1rem;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  padding: 12px;
+  border-radius: 6px;
 }
 
 .client-basic {
@@ -270,7 +278,7 @@
 }
 
 .client-name {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #333;
 }
@@ -285,10 +293,11 @@
 
 /* DRIVER INFO */
 .driver-info {
-  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-  padding: 1rem;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--status-accepted);
+  padding: 12px;
+  border-radius: 6px;
 }
 
 .driver-basic {
@@ -367,9 +376,12 @@
   }
 
   .route-arrow {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    transform: rotate(180deg);
+    width: 48px;
+    height: 1px;
+    margin: 0 auto;
+    overflow: hidden;
+    color: transparent;
+    background: var(--line-strong);
   }
 
   .ride-details-header {
