@@ -2070,6 +2070,163 @@ hr {
 
 /* Responsive */
 
+:root[data-theme="dark"] .available-ride-card,
+:root[data-theme="dark"] .active-ride-card,
+:root[data-theme="dark"] .ride-details-panel,
+:root[data-theme="dark"] .ride-wrapper,
+:root[data-theme="dark"] .ride-map-container {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .card-header,
+:root[data-theme="dark"] .status-section,
+:root[data-theme="dark"] .card-route-section,
+:root[data-theme="dark"] .card-metrics,
+:root[data-theme="dark"] .card-footer,
+:root[data-theme="dark"] .ride-details-header,
+:root[data-theme="dark"] .ride-details-content,
+:root[data-theme="dark"] .ride-section,
+:root[data-theme="dark"] .ride-map-container {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .client-name,
+:root[data-theme="dark"] .client-contact,
+:root[data-theme="dark"] .time-badge,
+:root[data-theme="dark"] .route-address,
+:root[data-theme="dark"] .metric-value,
+:root[data-theme="dark"] .metric-value-highlighted,
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .location-address,
+:root[data-theme="dark"] .metric-value,
+:root[data-theme="dark"] .price-label,
+:root[data-theme="dark"] .price-value,
+:root[data-theme="dark"] .timing-label,
+:root[data-theme="dark"] .timing-value,
+:root[data-theme="dark"] .client-name,
+:root[data-theme="dark"] .client-contact,
+:root[data-theme="dark"] .driver-name,
+:root[data-theme="dark"] .driver-contact,
+:root[data-theme="dark"] .position-coords,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .empty-state p,
+:root[data-theme="dark"] .empty-state p:first-child,
+:root[data-theme="dark"] .driver-section h2,
+:root[data-theme="dark"] .position-sharing-toggle {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .route-label,
+:root[data-theme="dark"] .metric-label,
+:root[data-theme="dark"] .location-label,
+:root[data-theme="dark"] .ride-date,
+:root[data-theme="dark"] .timing-label,
+:root[data-theme="dark"] .client-contact,
+:root[data-theme="dark"] .driver-contact,
+:root[data-theme="dark"] .position-title {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .location,
+:root[data-theme="dark"] .metric-card,
+:root[data-theme="dark"] .pricing-details,
+:root[data-theme="dark"] .timing-details,
+:root[data-theme="dark"] .client-info,
+:root[data-theme="dark"] .driver-info,
+:root[data-theme="dark"] .position-sharing-toggle,
+:root[data-theme="dark"] .position-coords,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .metric-card.completed,
+:root[data-theme="dark"] .price-row.completed {
+  background: var(--surface-soft);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .status-badge.status-acceptee {
+  background: rgba(134, 169, 199, 0.14);
+  color: #b8d1e7;
+}
+
+:root[data-theme="dark"] .status-badge.status-en_cours {
+  background: rgba(210, 177, 111, 0.14);
+  color: #ead39e;
+}
+
+:root[data-theme="dark"] .card-position {
+  background: var(--surface-soft);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .position-title,
+:root[data-theme="dark"] .position-coords {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .metric-divider,
+:root[data-theme="dark"] .route-line,
+:root[data-theme="dark"] .ride-section,
+:root[data-theme="dark"] .timing-row,
+:root[data-theme="dark"] .price-row,
+:root[data-theme="dark"] .card-footer,
+:root[data-theme="dark"] .card-metrics,
+:root[data-theme="dark"] .status-section,
+:root[data-theme="dark"] .card-route-section {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .btn-action.btn-end {
+  background: var(--surface);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+:root[data-theme="dark"] .btn-action.btn-end:hover:not(:disabled),
+:root[data-theme="dark"] .position-sharing-toggle:hover {
+  background: var(--surface-soft);
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .ride-details-header.status-demandee,
+:root[data-theme="dark"] .ride-details-header.status-acceptee,
+:root[data-theme="dark"] .ride-details-header.status-en_cours,
+:root[data-theme="dark"] .ride-details-header.status-terminee,
+:root[data-theme="dark"] .ride-details-header.status-annulee {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .ride-details-header.status-demandee {
+  border-left: 3px solid var(--status-requested);
+}
+
+:root[data-theme="dark"] .ride-details-header.status-acceptee {
+  border-left: 3px solid var(--status-accepted);
+}
+
+:root[data-theme="dark"] .ride-details-header.status-en_cours {
+  border-left: 3px solid var(--status-in-progress);
+}
+
+:root[data-theme="dark"] .ride-details-header.status-terminee {
+  border-left: 3px solid var(--status-completed);
+}
+
+:root[data-theme="dark"] .ride-details-header.status-annulee {
+  border-left: 3px solid var(--status-cancelled);
+}
+
+:root[data-theme="dark"] .ride-details-header .status-badge,
+:root[data-theme="dark"] .ride-details-header .ride-date {
+  color: var(--ink);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
