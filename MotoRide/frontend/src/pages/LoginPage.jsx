@@ -122,10 +122,11 @@ function LoginPage() {
       >
         <div className="auth-panel__heading">
           <h1 id="login-title">Connexion</h1>
+          <p>Entrez vos identifiants pour accéder à votre espace.</p>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div>
+          <div className="auth-field">
             <label htmlFor="email">Adresse e-mail</label>
             <input
               id="email"
@@ -140,7 +141,7 @@ function LoginPage() {
             />
           </div>
 
-          <div>
+          <div className="auth-field">
             <label htmlFor="password">Mot de passe</label>
             <input
               id="password"
@@ -155,17 +156,10 @@ function LoginPage() {
             />
           </div>
 
-          <button type="submit" disabled={loading}>
+          <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Connexion en cours..." : "Se connecter"}
           </button>
         </form>
-
-        <p className="auth-switch">
-          <Link to="/forgot-password">Mot de passe oublié ?</Link>
-        </p>
-        <p className="auth-switch">
-          Adresse non confirmée ? <Link to="/verify-email">Renvoyer le lien de confirmation</Link>
-        </p>
 
         {message && (
           <p className="feedback-message feedback-message--success" role="status">
@@ -179,9 +173,15 @@ function LoginPage() {
           </p>
         )}
 
-        <p className="auth-switch">
-          Nouveau sur MotoRide ? <Link to="/register">Créer un compte</Link>
-        </p>
+        <div className="auth-links">
+          <Link to="/forgot-password">Mot de passe oublié ?</Link>
+          <Link to="/verify-email">Renvoyer le lien de confirmation</Link>
+        </div>
+
+        <div className="auth-switch">
+          <span>Nouveau sur MotoRide ?</span>
+          <Link to="/register">Créer un compte</Link>
+        </div>
       </section>
     </main>
   );

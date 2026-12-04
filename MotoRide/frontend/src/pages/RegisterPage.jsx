@@ -75,10 +75,11 @@ function RegisterPage() {
       >
         <div className="auth-panel__heading">
           <h1 id="register-title">Créer un compte</h1>
+          <p>Renseignez vos informations pour ouvrir votre espace MotoRide.</p>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div>
+        <form className="register-form" onSubmit={handleSubmit}>
+          <div className="auth-field">
             <label htmlFor="register-nom">Nom</label>
             <input
               id="register-nom"
@@ -91,7 +92,7 @@ function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="auth-field">
             <label htmlFor="register-prenom">Prénom</label>
             <input
               id="register-prenom"
@@ -104,7 +105,7 @@ function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="auth-field register-form__email">
             <label htmlFor="register-email">Adresse e-mail</label>
             <input
               id="register-email"
@@ -118,7 +119,7 @@ function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="auth-field">
             <label htmlFor="register-telephone">Téléphone</label>
             <input
               id="register-telephone"
@@ -132,7 +133,7 @@ function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="auth-field register-form__password">
             <label htmlFor="register-password">Mot de passe</label>
             <input
               id="register-password"
@@ -147,7 +148,7 @@ function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="auth-field">
             <label htmlFor="register-role">Type de compte</label>
             <select
               id="register-role"
@@ -175,7 +176,7 @@ function RegisterPage() {
             </div>
           )}
 
-          <button type="submit" disabled={loading}>
+          <button type="submit" className="auth-submit register-form__submit" disabled={loading}>
             {loading ? "Création en cours..." : "Créer mon compte"}
           </button>
         </form>

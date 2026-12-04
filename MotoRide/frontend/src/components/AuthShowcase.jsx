@@ -3,11 +3,11 @@ import Brand from "./Brand";
 const showcases = {
   login: {
     title: "Réservez votre course.",
-    introduction: "Connectez-vous à votre compte MotoRide."
+    introduction: "Accédez à votre espace pour réserver, suivre vos courses ou gérer vos trajets."
   },
   register: {
     title: "Rejoignez MotoRide.",
-    introduction: "Choisissez un compte passager ou conducteur."
+    introduction: "Créez un compte adapté à votre profil passager ou conducteur."
   }
 };
 
