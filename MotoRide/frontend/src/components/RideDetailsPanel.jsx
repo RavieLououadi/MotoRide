@@ -14,7 +14,6 @@ export default function RideDetailsPanel({ ride, showDriver = false, showMap = f
       <div className={`ride-details-header status-${rideStatus.toLowerCase()}`}>
         <div className="ride-status">
           <RideStatusBadge status={rideStatus} />
-          <span className="ride-id">Course #{ride.id_course}</span>
         </div>
         <div className="ride-date">
           {ride.date_demande && formatDateTime(ride.date_demande)}

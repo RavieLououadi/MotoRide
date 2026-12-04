@@ -120,9 +120,6 @@ function DriverEvaluationsPage() {
                   <strong>Note :</strong> {evaluation.note}/5
                 </p>
 
-                <p>
-                  <strong>Course n° :</strong> {evaluation.id_course}
-                </p>
 
                 <p>
                   <strong>Date :</strong> {formatDate(evaluation.date_fin)}

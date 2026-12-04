@@ -31,9 +31,6 @@ export default function ActiveRideCard({
           <div className="client-name">{clientName}</div>
           <div className="client-contact">Téléphone : {clientPhone}</div>
         </div>
-        <div className="ride-badge">
-          <span className="badge-text">Course #{ride.id_course}</span>
-        </div>
       </div>
 
       {/* STATUS */}

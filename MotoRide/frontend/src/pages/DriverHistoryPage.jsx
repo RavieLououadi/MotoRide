@@ -128,7 +128,7 @@ function DriverHistoryPage() {
               key={ride.id_course}
               className="driver-history-card"
             >
-              <h3>Course n° {ride.id_course}</h3>
+              <h3>Course</h3>
 
               <p>
                 <strong>Statut :</strong>{" "}

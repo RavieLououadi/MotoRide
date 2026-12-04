@@ -165,7 +165,6 @@ function RideTrackingPage() {
     <main className="ride-tracking-page">
       <h1>Suivi de votre course</h1>
 
-      <p className="ride-tracking-reference">Course n° {ride.id_course}</p>
 
       <section className="ride-tracking-route">
         <div className="ride-tracking-route__heading">

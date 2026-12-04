@@ -104,7 +104,7 @@ function RideRequestPage() {
     try {
       const result = await createRide({ depart, destination }, token);
       setCreatedRideId(result.ride.id_course);
-      setMessage(`Votre demande n°${result.ride.id_course} a bien été envoyée.`);
+      setMessage("Votre demande de course a bien été envoyée.");
       setDepart(null);
       setDestination(null);
     } catch (requestError) {

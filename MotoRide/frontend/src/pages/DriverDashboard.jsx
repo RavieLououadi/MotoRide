@@ -195,7 +195,7 @@ function DriverDashboard() {
         throw new Error(data.message || "Impossible d'accepter cette course.");
       }
 
-      setSuccess(`La course n° ${rideId} a été acceptée avec succès !`);
+      setSuccess("La course a été acceptée avec succès.");
 
       await loadDriverData();
 
@@ -231,9 +231,9 @@ function DriverDashboard() {
       }
 
       if (action === "start") {
-        setSuccess(`La course n° ${rideId} a démarré avec succès !`);
+        setSuccess("La course a démarré avec succès.");
       } else {
-        setSuccess(`La course n° ${rideId} est terminée !`);
+        setSuccess("La course est terminée.");
       }
 
       await loadDriverData();

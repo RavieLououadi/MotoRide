@@ -123,7 +123,7 @@ function RideHistory() {
         <section>
           {filteredRides.map((ride) => (
             <article key={ride.id_course}>
-              <h2>Course n° {ride.id_course}</h2>
+              <h2>Course</h2>
 
               <p>
                 <strong>Départ :</strong>{" "}
@@ -162,7 +162,7 @@ function RideHistory() {
                   <div className="ride-cancel-dialog__panel">
                     <h2 id="cancel-ride-title">Annuler cette course ?</h2>
                     <p>
-                      La course n° {rideToCancel.id_course} sera annulée. Cette action ne pourra pas être annulée.
+                      Cette course sera annulée. Cette action ne pourra pas être annulée.
                     </p>
                     <div className="ride-cancel-dialog__actions">
                       <button type="button" onClick={() => setRideToCancel(null)}>
